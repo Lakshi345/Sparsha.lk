@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlists - Sparsha.lk</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        body {
+            background-color: #f5f5f5;
+            color: #333333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        #logo-container {
+            display: flex;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+        #logo {
+          height: 110px;
+            max-width: 320px;
+            transition: transform 0.3s ease;
+        }
+        #logo:hover {
+            transform: scale(1.05);
+        }
+        header {
+            background-color: #364c63;
+            min-height: 120px;
+            padding-bottom: 0.5rem;
+            background: linear-gradient(135deg, rgba(54,76,99,0.92) 60%, rgba(231,76,60,0.92) 100%), url('pg.avif') center/cover no-repeat;
+        }
+        header p {
+            font-style: italic;
+            margin-top: 0.7rem;
+            color: #ecf0f1;
+            font-size: 1.25em;
+            letter-spacing: 0.5px;
+             text-align: center;
+        }
+        nav {
+            background-color: #fff;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        nav a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.13em;
+            padding: 0.7rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        nav a:hover {
+            color: #e74c3c;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #e74c3c;
+            transition: width 0.3s ease;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-primary {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+        }
+        .btn-outline:hover {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .section-title {
+            font-size: 2.4rem;
+            margin-bottom: 1.7rem;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 0.5rem;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: #e74c3c;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .playlists-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 0;
+        }
+        .playlist {
+            width: 300px;
+            background-color: #fff;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        .playlist:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+        }
+        .playlist h2 {
+            font-size: 1.3rem;
+            margin-bottom: 1.1rem;
+            color: #2c3e50;
+        }
+        .playlist p {
+            font-size: 1.02rem;
+            color: #7f8c8d;
+            margin-bottom: 1rem;
+        }
+        .playlist ul {
+            list-style-type: none;
+            padding: 0;
+        }
+        .playlist li {
+            margin-bottom: 0.5rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #eee;
+        }
+        .playlist li:last-child {
+            border-bottom: none;
+        }
+        .playlist a {
+            color: #333333;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .playlist a:hover {
+            color: #e74c3c;
+        }
+        .playlist a i {
+            font-size: 0.8rem;
+        }
+       /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: #ffffff;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        .footer-logo span {
+            color: #e74c3c;
+        }
+        .footer-about {
+            margin-bottom: 1.5rem;
+            color: #bdc3c7;
+        }
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background-color: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.3rem;
+            transition: background 0.3s, color 0.3s, transform 0.2s;
+        }
+        .footer-social a:hover {
+            background: #e74c3c;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: #e74c3c;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column ul {
+            list-style-type: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-column a:hover {
+            color: #ffffff;
+        }
+        
+        .footer-column a i {
+            font-size: 0.8rem;
+        }
+        
+        .social-media {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-media a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-media a:hover {
+            background-color: #e74c3c;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 992px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .playlist {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div id="logo-container">
+            <img src="logo99.png" alt="Sparsha.lk Logo" id="logo">
+        </div>
+        <p>Discover the Soul of Sri Lankan Music</p>
+    </header>
+    <nav>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="featured.html">Featured</a>
+            <a href="playlists.html" >Playlists</a>
+            <a href="top Artists.html">Top Artists</a>
+            <a href="About Us.html">About Us</a>
+            <a href="Contact.html">Contact Us</a>
+        </div>
+        <div class="auth-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="create  account.html" class="btn btn-primary">Register</a>
+        </div>
+    </nav>
+    <div class="main-container">
+        <section>
+            <h1 class="section-title">Curated Playlists</h1>
+            <div class="playlists-container">
+                <div class="playlist">
+                    <h2>Sinhala Classics Revival</h2>
+                    <p>Timeless hits from Sri Lanka's golden era of music</p>
+                    <ul>
+                        <li><a href="https://sarigama.lk/sinhala-song/h-r-jothipala/me-jeewanaye/674a1a4b-1e63-4468-a09d-cc6aac6cfb29"><i class="fas fa-music"></i> Me Jeewanaye</a></li>
+                        <li><a href="https://songhub.lk/song/sulagata-kalin-sparsha-jaya-sri"><i class="fas fa-music"></i> Sulagata Kalin</a></li>
+                        <li><a href="https://sarigama.lk/sinhala-song/t-m-jayarathna/sithin-ma-noseli/fd4d1f00-7007-44ee-8744-1e76672b07d7"><i class="fas fa-music"></i> Sithin Ma Nosali</a></li>
+                        <li><a href="https://sarigama.lk/sinhala-song/bathiya-and-santhush/ran-kurahan-mala-sema/0e6424dd-8afc-4068-b89c-f2699c79d5d2"><i class="fas fa-music"></i> Ran Kurahan Mala</a></li>
+                    </ul>
+                </div>
+                <div class="playlist">
+                    <h2>Romantic Ballads</h2>
+                    <p>The most heartwarming Sinhala love songs</p>
+                    <ul>
+                        <li><a href="https://sarigama.lk/sinhala-song/t-m-jayarathna/mulu-lowama-nathi-unath/f8f1dd47-d527-4db8-ba29-4c0617527d5c"><i class="fas fa-music"></i> Mulu Lowama Nethi Unath</a></li>
+                        <li><a href="https://sarigama.lk/sinhala-song/shashika-nisansala-and-prasanga-thisera/sanda-renu-athi-raka/ecbcc1d4-f0cd-4002-a6a2-8bcdb0e4d3ab"><i class="fas fa-music"></i> Sanda Renu Athi Raka</a></li>
+                        <li><a href="https://songhub.lk/song/viramayak-bhashi-devanga"><i class="fas fa-music"></i> Viramayak</a></li>
+                        <li><a href="https://sarigama.lk/sinhala-song/amarasiri-peiris/iki-gasa-handana/ee8501aa-b9af-4d46-92e8-e3f9c7f23f5a"><i class="fas fa-music"></i> Mata Mage Nowana Adarayak</a></li>
+                    </ul>
+                </div>
+                <div class="playlist">
+                    <h2>Contemporary Grooves</h2>
+                    <p>Latest hits from Sri Lanka's music scene</p>
+                    <ul>
+                        <li><a href="https://songhub.lk/song/datha-dara-naada-gama-various-artists"><i class="fas fa-music"></i> Datha Dara</a></li>
+                        <li><a href="https://songhub.lk/song/rahath-himiwarun-udin-wadinawa-dhyan-hewage-ravi-jay"><i class="fas fa-music"></i> Rahath Himiwarun</a></li>
+                        <li><a href="https://songhub.lk/song/sandawathiye-ridma-weerawardena"><i class="fas fa-music"></i> Sandawathiye</a></li>
+                        <li><a href="https://pagalnew.com/songs/manike-mage-hithe-yohani-original.html"><i class="fas fa-music"></i> Manike Mage Hithe</a></li>
+                    </ul>
+                </div>
+                <div class="playlist">
+                    <h2>Golden Era Gems</h2>
+                    <p>Iconic songs from Sri Lanka's musical golden age</p>
+                    <ul>
+                        <li><a href="https://sarigama.lk/sinhala-song/clarance-wijewardana/atha-epita-hima-kanden/b5641cd1-4aeb-4b9a-81c6-2cd132218d8a"><i class="fas fa-music"></i> Atha Epita Hima Kanden</a></li>
+                        <li><a href="https://sarigama.lk/sinhala-song/clarance-wijewardana/malata-bambareku-se/cd6495b1-44ed-4727-a9ee-cd0c7c99c58c"><i class="fas fa-music"></i> Malata Bambareku Se</a></li>
+                        <li><a href="https://sarigama.lk/sinhala-song/nanda-malani/ammawarune/4c4fd1f8-b7e0-4619-a7f6-be8fc19c8384"><i class="fas fa-music"></i> Ammawarune</a></li>
+                        <li><a href="https://sarigama.lk/sinhala-song/sunil-edirisinghe/sandakada-pahanaka/348ca78d-a5f4-4379-b8de-3788bb2d5a93"><i class="fas fa-music"></i> Sandakada Pahanaka</a></li>
+                    </ul>
+                </div>
+                <div class="playlist">
+                    <h2>Sri Lankan Folk</h2>
+                    <p>Celebrating Sri Lanka's rich cultural heritage</p>
+                    <ul>
+                        <li><a href="https://sarigama.lk/sinhala-song/prince-udaya-priyantha/werala-konaka-hida/1ac5756a-5227-468b-888e-27eeb634f0f8"><i class="fas fa-music"></i> Werala Konaka Hida</a></li>
+                        <li><a href="https://sarigama.lk/sinhala-song/bandula-wijeeweera/punchi-kale-api/4f1d7bb2-0dab-4e51-8736-595491f7294b"><i class="fas fa-music"></i> Punchi Kale Api</a></li>
+                        <li><a href="https://sarigama.lk/sinhala-song/wayo/api-kawuruda-sisi-kada-visirunu/d1f3c815-7d94-49c8-8f56-c57d7e38d15"><i class="fas fa-music"></i> Api Kawuruda</a></li>
+                        <li><a href="https://sarigama.lk/sinhala-song/w-d-amaradewa-and-umariya-sinhawansa/hanthana-sihine-bala-walapemi/5ec860d6-6251-4836-bc4d-d6ac742e551a"><i class="fas fa-music"></i> Hanthana Sihine</a></li>
+                    </ul>
+                </div>
+                <div class="playlist">
+                    <h2>Legends Unplugged</h2>
+                    <p>Acoustic versions of classic Sinhala tracks</p>
+                    <ul>
+                        <li><a href="https://songhub.lk/song/sara-sihina-rahase-hiru-unplugged-bathiya-santhush"><i class="fas fa-music"></i> Sara Sihina (Unplugged)</a></li>
+                        <li><a href="https://songhub.lk/song/premaye-wil-there-dell-studio-kasun-kalhara"><i class="fas fa-music"></i> Premaye Vil There (Unplugged)</a></li>
+                        <li><a href="https://songhub.lk/song/prarthana-y-unplugged-studio-daddy"><i class="fas fa-music"></i> Prarthana (Unplugged)</a></li>
+                        <li><a href="https://songhub.lk/song/kuweniye-ma-kuweniye-y-unplugged-studio-ridma-weerawardena"><i class="fas fa-music"></i> Kuweniye (Unplugged)</a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <div class="footer-logo">Sparsha<span>.lk</span></div>
+                <p class="footer-about">Your ultimate destination for comprehensive Sinhala songs, celebrating Sri Lanka's rich musical heritage.</p>
+                
+            </div>
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="home.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="featured.html"><i class="fas fa-chevron-right"></i> Featured</a></li>
+                    <li><a href="playlists.html"><i class="fas fa-chevron-right"></i> Playlists</a></li>
+                    <li><a href="top Artists.html"><i class="fas fa-chevron-right"></i> Top Artists</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="About Us.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> News</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Cookie Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Copyright</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Sparsha.lk. All rights reserved.</p>
+        </div>
+    </footer>
+</body>
+</html>

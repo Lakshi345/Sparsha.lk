@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us - Sparsha.lk</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+       body {
+            background-color: #f5f5f5;
+            color: #333333;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        #logo-container {
+            display: flex;
+            justify-content: center;
+            padding: 1rem 0;
+        }
+        #logo {
+          height: 110px;
+            max-width: 320px;
+            transition: transform 0.3s ease;
+        }
+        #logo:hover {
+            transform: scale(1.05);
+        }
+        header {
+            background-color: #364c63;
+            min-height: 120px;
+            padding-bottom: 1.5rem;
+            background: linear-gradient(135deg, rgba(54,76,99,0.92) 60%, rgba(231,76,60,0.92) 100%), url('pg.avif') center/cover no-repeat;
+        }
+        header p {
+            font-style: italic;
+            margin-top: 0.7rem;
+            color: #ecf0f1;
+            font-size: 1.25em;
+            letter-spacing: 0.5px;
+             text-align: center;
+        }
+        nav {
+            background-color: #fff;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .nav-links {
+            display: flex;
+            gap: 1.5rem;
+        }
+        nav a {
+            color: #2c3e50;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.13em;
+            padding: 0.7rem 1.2rem;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        nav a:hover {
+            color: #e74c3c;
+        }
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 0;
+            left: 0;
+            background-color: #e74c3c;
+            transition: width 0.3s ease;
+        }
+        nav a:hover::after {
+            width: 100%;
+        }
+        .btn {
+            padding: 0.5rem 1.5rem;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+        .btn-primary {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+        .btn-primary:hover {
+            background-color: #c0392b;
+            transform: translateY(-2px);
+        }
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid #e74c3c;
+            color: #e74c3c;
+        }
+        .btn-outline:hover {
+            background-color: #e74c3c;
+            color: #fff;
+        }
+        .main-container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 1rem;
+        }
+        .section-title {
+            font-size: 2.4rem;
+            margin-bottom: 1.7rem;
+            color: #2c3e50;
+            position: relative;
+            padding-bottom: 0.5rem;
+            text-align: center;
+            letter-spacing: 0.5px;
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: #e74c3c;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        .contact-form {
+            background-color: #fff;
+            padding: 2rem 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.08);
+            max-width: 420px;
+            margin: 2rem auto;
+        }
+        .contact-form label {
+            margin-bottom: 8px;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        .contact-form input,
+        .contact-form textarea {
+            padding: 10px;
+            margin-bottom: 18px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            width: 100%;
+            font-size: 1rem;
+        }
+        .contact-form button {
+            padding: 10px;
+            background-color: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: background-color 0.3s ease;
+        }
+        .contact-form button:hover {
+            background-color: #c0392b;
+        }
+        .contact-details {
+            margin: 2rem auto 0 auto;
+            max-width: 420px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            box-shadow: 0 0 8px rgba(0,0,0,0.05);
+            padding: 1.5rem 2rem;
+        }
+        .contact-details h3, .contact-details h4 {
+            margin-bottom: 0.5rem;
+            color: #e74c3c;
+        }
+        .contact-details p, .contact-details p1 {
+            color: #2c3e50;
+            margin-bottom: 1.2rem;
+        }
+         /* Footer */
+        footer {
+            background-color: #2c3e50;
+            color: #ffffff;
+            padding: 3rem 0 1.5rem;
+            margin-top: 3rem;
+        }
+        
+        .footer-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .footer-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: #fff;
+        }
+        .footer-logo span {
+            color: #e74c3c;
+        }
+        .footer-about {
+            margin-bottom: 1.5rem;
+            color: #bdc3c7;
+        }
+        .footer-social {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1.2rem;
+        }
+        .footer-social a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            background-color: rgba(255,255,255,0.08);
+            border-radius: 50%;
+            color: #fff;
+            font-size: 1.3rem;
+            transition: background 0.3s, color 0.3s, transform 0.2s;
+        }
+        .footer-social a:hover {
+            background: #e74c3c;
+            color: #fff;
+            transform: translateY(-3px);
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+        
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: #e74c3c;
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-column ul {
+            list-style-type: none;
+        }
+        
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+        
+        .footer-column a {
+            color: #bdc3c7;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .footer-column a:hover {
+            color: #ffffff;
+        }
+        
+        .footer-column a i {
+            font-size: 0.8rem;
+        }
+        
+        .social-media {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+        
+        .social-media a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 36px;
+            height: 36px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        
+        .social-media a:hover {
+            background-color: #e74c3c;
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+        @media (max-width: 992px) {
+            nav {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+        @media (max-width: 768px) {
+            .contact-form, .contact-details {
+                max-width: 100%;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div id="logo-container">
+            <img src="logo99.png" alt="Sparsha.lk Logo" id="logo">
+        </div>
+        <p>Discover the Soul of Sri Lankan Music</p>
+    </header>
+    <nav>
+        <div class="nav-links">
+            <a href="home.html">Home</a>
+            <a href="featured.html" class="active">Featured</a>
+            <a href="playlists.html">Playlists</a>
+            <a href="top Artists.html">Top Artists</a>
+            <a href="About Us.html"> About Us</a>
+            <a href="Contact.html">Contact Us</a>
+        </div>
+        <div class="auth-buttons">
+            <a href="login.html" class="btn btn-outline">Login</a>
+            <a href="create  account.html" class="btn btn-primary">Register</a>
+        </div>
+    </nav>
+   
+    <div class="main-container" style="max-width:1200px; margin:2rem auto; padding:0 1rem; display:flex; flex-wrap:wrap; gap:3rem; justify-content:center; align-items:flex-start;">
+        <div style="flex:1 1 380px; min-width:340px; max-width:480px; background:#fff; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.08); padding:2.5rem 2.2rem; margin-bottom:2rem;">
+            <h2 style="color:#e74c3c; font-size:2rem; margin-bottom:1.2rem; text-align:center;">Send Us a Message</h2>
+            <form id="contactForm" action="submit_form.php" method="post" style="display:flex; flex-direction:column; gap:1.1rem;">
+                <div style="display:flex; flex-direction:column; align-items:flex-start;">
+                    <label for="name" style="margin-bottom:6px; color:#2c3e50; font-weight:600;">Name</label>
+                    <input type="text" id="name" name="name" required style="padding:10px; border:1px solid #ccc; border-radius:4px; width:100%; font-size:1rem;">
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-start;">
+                    <label for="email" style="margin-bottom:6px; color:#2c3e50; font-weight:600;">Email</label>
+                    <input type="email" id="email" name="email" required style="padding:10px; border:1px solid #ccc; border-radius:4px; width:100%; font-size:1rem;">
+                </div>
+                <div style="display:flex; flex-direction:column; align-items:flex-start;">
+                    <label for="message" style="margin-bottom:6px; color:#2c3e50; font-weight:600;">Message</label>
+                    <textarea id="message" name="message" rows="4" required style="padding:10px; border:1px solid #ccc; border-radius:4px; width:100%; font-size:1rem;"></textarea>
+                </div>
+                <button type="submit" style="padding:12px; background-color:#e74c3c; color:#fff; border:none; border-radius:4px; cursor:pointer; font-weight:700; font-size:1.1rem; transition:background-color 0.3s;">Send Message <i class="fas fa-paper-plane" style="margin-left:7px;"></i></button>
+                <div id="formSuccessMsg" style="display:none; color:#27ae60; font-weight:600; text-align:center; margin-top:1rem; font-size:1.1rem;">Message sent successfully!</div>
+            </form>
+        </div>
+        <div style="flex:1 1 320px; min-width:280px; max-width:400px; background:linear-gradient(135deg,#364c63 60%,#e74c3c 100%); color:#fff; border-radius:12px; box-shadow:0 4px 16px rgba(0,0,0,0.08); padding:2.5rem 2.2rem; margin-bottom:2rem; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <h2 style="font-size:1.7rem; margin-bottom:1.2rem; color:#fff;">Contact Details</h2>
+            <div style="margin-bottom:1.2rem; display:flex; align-items:center; gap:0.7rem;"><i class="fas fa-envelope" style="font-size:1.2rem; color:#fff;"></i> <span style="font-size:1.1rem;">Sparshamusic9@gmail.com</span></div>
+            <div style="margin-bottom:1.2rem; display:flex; align-items:center; gap:0.7rem;"><i class="fas fa-phone" style="font-size:1.2rem; color:#fff;"></i> <span style="font-size:1.1rem;">070-3691002</span></div>
+            <div style="margin-bottom:1.2rem; display:flex; align-items:center; gap:0.7rem;"><i class="fab fa-facebook" style="font-size:1.2rem; color:#fff;"></i> <a href="#" style="color:#fff; text-decoration:underline;">Facebook</a></div>
+            <div style="margin-bottom:1.2rem; display:flex; align-items:center; gap:0.7rem;"><i class="fab fa-youtube" style="font-size:1.2rem; color:#fff;"></i> <a href="#" style="color:#fff; text-decoration:underline;">YouTube</a></div>
+            <div style="margin-bottom:1.2rem; display:flex; align-items:center; gap:0.7rem;"><i class="fab fa-instagram" style="font-size:1.2rem; color:#fff;"></i> <a href="#" style="color:#fff; text-decoration:underline;">Instagram</a></div>
+        </div>
+    </div>
+   <footer>
+        <div class="footer-container">
+            <div class="footer-column">
+                <div class="footer-logo">Sparsha<span>.lk</span></div>
+                <p class="footer-about">Your ultimate destination for comprehensive Sinhala songs, celebrating Sri Lanka's rich musical heritage.</p>
+                
+            </div>
+            <div class="footer-column">
+                <h3>Explore</h3>
+                <ul>
+                    <li><a href="home.html"><i class="fas fa-chevron-right"></i> Home</a></li>
+                    <li><a href="featured.html"><i class="fas fa-chevron-right"></i> Featured</a></li>
+                    <li><a href="playlists.html"><i class="fas fa-chevron-right"></i> Playlists</a></li>
+                    <li><a href="top Artists.html"><i class="fas fa-chevron-right"></i> Top Artists</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Company</h3>
+                <ul>
+                    <li><a href="About Us.html"><i class="fas fa-chevron-right"></i> About Us</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Careers</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> News</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Press</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Legal</h3>
+                <ul>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Terms of Service</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Privacy Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Cookie Policy</a></li>
+                    <li><a href="#"><i class="fas fa-chevron-right"></i> Copyright</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            <p>&copy; 2023 Sparsha.lk. All rights reserved.</p>
+        </div>
+<script>
+// Show success message on form submit (no page reload)
+document.addEventListener('DOMContentLoaded', function() {
+  var form = document.getElementById('contactForm');
+  var msg = document.getElementById('formSuccessMsg');
+  if(form) {
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      msg.style.display = 'block';
+      form.reset();
+      setTimeout(function(){ msg.style.display = 'none'; }, 3500);
+    });
+  }
+});
+</script>
+</body>
+</html>
+
+ 
+

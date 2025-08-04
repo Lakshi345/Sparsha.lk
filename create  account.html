@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Account</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4361ee;
+            --secondary-color: #3a0ca3;
+            --light-color: #f8f9fa;
+            --dark-color: #212529;
+            --gray-color: #6c757d;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light-color);
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-image: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            background-attachment: fixed;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 450px;
+            transition: transform 0.3s ease;
+        }
+        
+        .container:hover {
+            transform: translateY(-3px);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            color: var(--dark-color);
+            font-size: 1.8rem;
+        }
+        
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .form-group {
+            margin-bottom: 1.2rem;
+            position: relative;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-color);
+            font-weight: 500;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+        
+        input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.1);
+        }
+        
+        button {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 12px;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-top: 0.5rem;
+            transition: all 0.3s;
+        }
+        
+        button:hover {
+            background: linear-gradient(to right, var(--secondary-color), var(--primary-color));
+            box-shadow: 0 5px 15px rgba(67, 97, 238, 0.3);
+        }
+        
+        .links {
+            margin-top: 1.5rem;
+            text-align: center;
+            font-size: 15px;
+        }
+        
+        .links span {
+            color: var(--gray-color);
+        }
+        
+        .links a {
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 500;
+            margin-left: 5px;
+        }
+        
+        .links a:hover {
+            text-decoration: underline;
+        }
+        
+        .password-strength {
+            margin-top: 5px;
+            font-size: 13px;
+            color: var(--gray-color);
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 1.5rem;
+                margin: 0 15px;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+        }
+        
+        /* Simple animation */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .container {
+            animation: fadeIn 0.4s ease-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Create Your Account</h1>
+        <form id="registerForm" action="register.php" method="post" autocomplete="off">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="Create a password">
+                <div class="password-strength">Use 8 or more characters</div>
+            </div>
+            <div class="form-group">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm-password" required placeholder="Re-enter your password">
+                <div id="confirm-password-msg" style="margin-top:5px; font-size:13px; color:#6c757d;"></div>
+            </div>
+            
+            <button type="submit" id="register-btn">Create Account</button>
+            <div id="register-success-msg" style="display:none; color:#28a745; font-weight:600; text-align:center; margin-top:1rem; font-size:1.1rem;">Account created successfully!</div>
+        </form>
+        
+        <div class="links">
+            <span>Already have an account?</span>
+            <a href="login.html" id="login-link">Sign in</a>
+        </div>
+    </div>
+
+    <script>
+        // Simple password strength indicator
+        const passwordInput = document.getElementById('password');
+        const passwordStrength = document.querySelector('.password-strength');
+        const confirmPasswordInput = document.getElementById('confirm-password');
+        const confirmPasswordMsg = document.getElementById('confirm-password-msg');
+        const registerForm = document.getElementById('registerForm');
+        const registerSuccessMsg = document.getElementById('register-success-msg');
+        const registerBtn = document.getElementById('register-btn');
+        const loginLink = document.getElementById('login-link');
+        let registrationSuccess = false;
+
+        passwordInput.addEventListener('input', function() {
+            const password = this.value;
+            if (password.length === 0) {
+                passwordStrength.textContent = 'Use 8 or more characters';
+                passwordStrength.style.color = '#6c757d';
+            } else if (password.length < 8) {
+                passwordStrength.textContent = 'Too short (min 8 characters)';
+                passwordStrength.style.color = '#dc3545';
+            } else {
+                passwordStrength.textContent = 'Good password length';
+                passwordStrength.style.color = '#28a745';
+            }
+            // Also check confirm password if user is typing password
+            checkConfirmPassword();
+        });
+
+        confirmPasswordInput.addEventListener('input', checkConfirmPassword);
+
+        function checkConfirmPassword() {
+            const password = passwordInput.value;
+            const confirm = confirmPasswordInput.value;
+            if (confirm.length === 0) {
+                confirmPasswordMsg.textContent = '';
+                confirmPasswordMsg.style.color = '#6c757d';
+            } else if (password !== confirm) {
+                confirmPasswordMsg.textContent = 'Passwords do not match';
+                confirmPasswordMsg.style.color = '#dc3545';
+            } else {
+                confirmPasswordMsg.textContent = 'Passwords match';
+                confirmPasswordMsg.style.color = '#28a745';
+            }
+        }
+
+        registerForm.addEventListener('submit', function(e) {
+            // Prevent submission if passwords do not match
+            if (passwordInput.value !== confirmPasswordInput.value) {
+                confirmPasswordMsg.textContent = 'Passwords do not match';
+                confirmPasswordMsg.style.color = '#dc3545';
+                e.preventDefault();
+                registrationSuccess = false;
+                return;
+            }
+            e.preventDefault();
+            registerSuccessMsg.style.display = 'block';
+            registerForm.reset();
+            passwordStrength.textContent = 'Use 8 or more characters';
+            passwordStrength.style.color = '#6c757d';
+            confirmPasswordMsg.textContent = '';
+            registrationSuccess = true;
+            setTimeout(function(){ registerSuccessMsg.style.display = 'none'; }, 3500);
+        });
+
+        // Prevent login if not registered
+        loginLink.addEventListener('click', function(e) {
+            if (!registrationSuccess) {
+                alert('Please create an account first before logging in.');
+                e.preventDefault();
+            }
+        });
+    </script>
+</body>
+</html>
